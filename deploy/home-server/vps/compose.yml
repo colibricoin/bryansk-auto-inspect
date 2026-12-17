@@ -1,0 +1,15 @@
+name: tehosmotr-vps
+services:
+  proxy:
+    image: caddy:2.10-alpine
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:?Set the real domain in the VPS .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+volumes:
+  caddy-data:
+  caddy-config:

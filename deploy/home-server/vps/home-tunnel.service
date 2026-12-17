@@ -1,0 +1,19 @@
+# Install on the HOME server, not on the VPS.
+[Unit]
+Description=Home inspection website reverse SSH tunnel to VPS
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=home-web-tunnel
+ExecStart=/usr/bin/ssh -NT -i /var/lib/home-web-tunnel/.ssh/id_ed25519 -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=/var/lib/home-web-tunnel/.ssh/known_hosts -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -R 127.0.0.1:18088:127.0.0.1:8088 home-web-tunnel@152.228.124.251
+Restart=always
+RestartSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
