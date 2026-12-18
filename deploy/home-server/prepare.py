@@ -2,7 +2,6 @@
 """Prepare an isolated home installation; never modifies the running Cloud app."""
 import argparse
 import json
-import os
 from pathlib import Path
 import re
 import shutil
@@ -13,7 +12,7 @@ from urllib.parse import urlparse
 
 UPSTREAM_REVISION = "ac671e0049f7c58830ea71379733cf64b151bf9c"
 OLD_ORIGIN = "https://bryansk-auto-inspect.lovable.app"
-EXCLUDED = {".git", "node_modules", "dist", ".oj-cache", ".env", ".lovable", "server", "backups"}
+EXCLUDED = {".git", "node_modules", "dist", ".oj-cache", ".env", ".lovable", "server", "backups", "__pycache__"}
 
 
 def validate_url(value):
