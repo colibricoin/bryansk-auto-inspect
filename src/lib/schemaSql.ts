@@ -29,7 +29,15 @@ drop policy if exists "Anyone can submit a booking" on public.bookings;
 create policy "Anyone can submit a booking"
   on public.bookings for insert
   to public
-  with check (true);
+  with check (
+    status = 'new' and admin_note is null
+    and char_length(btrim(name)) between 1 and 200
+    and char_length(btrim(phone)) between 1 and 64
+    and char_length(vehicle_category) between 1 and 100
+    and (plate_number is null or char_length(plate_number) <= 100)
+    and (desired_time is null or char_length(desired_time) <= 100)
+    and (comment is null or char_length(comment) <= 10000)
+  );
 
 -- =====================================================================
 -- TABLE: requests  (unified inbox for all site forms)
@@ -55,7 +63,16 @@ drop policy if exists "Anyone can submit a request" on public.requests;
 create policy "Anyone can submit a request"
   on public.requests for insert
   to public
-  with check (true);
+  with check (
+    status = 'new' and admin_note is null
+    and char_length(btrim(name)) between 1 and 200
+    and char_length(btrim(phone)) between 1 and 64
+    and char_length(source_form) between 1 and 100
+    and (vehicle_category is null or char_length(vehicle_category) <= 100)
+    and (plate_number is null or char_length(plate_number) <= 100)
+    and (desired_time is null or char_length(desired_time) <= 100)
+    and (comment is null or char_length(comment) <= 10000)
+  );
 
 -- =====================================================================
 -- TABLE: prices
@@ -127,7 +144,7 @@ drop policy if exists "Anyone can read active seo_locations" on public.seo_locat
 create policy "Anyone can read active seo_locations"
   on public.seo_locations for select
   to public
-  using (true);
+  using (is_active = true);
 
 -- =====================================================================
 -- Notes

@@ -52,6 +52,8 @@ def extract_docker(archive, destination):
 
 def portable_seo_auth(source):
     """Match the existing login HMAC rather than the old incompatible hex check."""
+    if 'import { verifySeoToken, seoActionSchema, editableSeoData } from "./security.ts"' in source:
+        return source
     start = source.index("function verifyToken(req: Request): boolean {")
     end = source.index("\nDeno.serve", start)
     replacement = '''async function verifyToken(req: Request): Promise<boolean> {

@@ -1,4 +1,5 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { escapeEmailHtml } from "./html.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -39,7 +40,7 @@ function buildEmailHtml(data: RequestData): string {
     .filter(([, val]) => val != null && val !== "")
     .map(
       ([label, val]) =>
-        `<tr><td style="padding:8px 12px;font-weight:600;border:1px solid #e5e7eb;background:#f9fafb;width:180px">${label}</td><td style="padding:8px 12px;border:1px solid #e5e7eb">${val}</td></tr>`
+        `<tr><td style="padding:8px 12px;font-weight:600;border:1px solid #e5e7eb;background:#f9fafb;width:180px">${escapeEmailHtml(label)}</td><td style="padding:8px 12px;border:1px solid #e5e7eb">${escapeEmailHtml(val)}</td></tr>`
     )
     .join("");
 

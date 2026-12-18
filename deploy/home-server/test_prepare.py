@@ -66,7 +66,12 @@ class HomeDeploymentTests(unittest.TestCase):
     def test_home_seo_accepts_login_hmac_and_rejects_wrong_caller(self):
         source = (Path(__file__).resolve().parents[2] / "supabase/functions/admin-seo-locations/index.ts").read_text()
         patched = deploy.portable_seo_auth(source)
-        function = patched[patched.index("async function verifyToken"):patched.index("\nDeno.serve")]
+        if "verifySeoToken" in patched:
+            security = (Path(__file__).resolve().parents[2] / "supabase/functions/admin-seo-locations/security.ts").read_text()
+            function = security[security.index("export async function verifySeoToken"):security.index("\nconst editableFields")].replace("export async function", "async function")
+            function += '\nconst verifyToken = (req: Request) => verifySeoToken(req, ADMIN_PASSWORD, ALLOWED_EMAILS);\n'
+        else:
+            function = patched[patched.index("async function verifyToken"):patched.index("\nDeno.serve")]
         script = '''const ADMIN_PASSWORD = "local-test-only-password";
 const ALLOWED_EMAILS = new Set(["info@tyumen.info"]);
 ''' + function + '''
